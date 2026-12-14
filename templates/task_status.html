@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạng thái Task #{{ task.id }}</title>
+    {% if task.status == 'running' %}
+    <meta http-equiv="refresh" content="3">
+    {% endif %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4" style="max-width: 800px;">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Task #{{ task.id }}</h3>
+            {% if task.status == 'running' %}
+                <span class="badge bg-warning text-dark">Đang xử lý</span>
+            {% elif task.status == 'done' %}
+                <span class="badge bg-success">Hoàn thành</span>
+            {% else %}
+                <span class="badge bg-danger">Thất bại</span>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <h6>Nội dung đầu vào</h6>
+            <p class="text-break">{{ task.input_text }}</p>
+            <hr>
+            <h6>Kết quả / thông báo</h6>
+            {% if task.status == 'running' %}
+                <div class="alert alert-info">AI đang xử lý. Trang sẽ tự cập nhật sau mỗi 3 giây.</div>
+            {% else %}
+                <div class="border rounded p-3 bg-light text-break" style="white-space: pre-wrap;">{{ task.result_text or 'Không có kết quả.' }}</div>
+            {% endif %}
+            <a href="/" class="btn btn-primary mt-3">Gửi văn bản mới</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
